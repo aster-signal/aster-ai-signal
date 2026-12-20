@@ -5,16 +5,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>ASTER AI SIGNAL</title>
 <meta name="description" content="ASTER AI SIGNAL - Gold, Forex, Crypto trading signals with transparent results.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0e14'/%3E%3Cpath d='M32 10l6 16 16 6-16 6-6 16-6-16-16-6 16-6z' fill='%23f5b942'/%3E%3C/svg%3E">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#080c1a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="ASTER">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:title" content="ASTER AI SIGNAL">
+<meta property="og:description" content="Gold, Forex, Crypto AI trading signals with transparent results.">
+<meta property="og:image" content="icon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;600;700&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#0b0e14; --card:#131824; --line:#222a3b; --text:#e8ecf4; --mut:#8b95ab;
-  --gold:#f5b942; --buy:#22c58b; --sell:#ef5b6b; --r:16px;
+  --bg:#080c1a; --card:#0f1528; --line:#1c2744; --text:#e8ecf4; --mut:#8b95ab;
+  --gold:#4fb0ff; --buy:#22c58b; --sell:#ef5b6b; --r:16px;
 }
 @media (prefers-color-scheme: light){
-  :root{--bg:#f6f7fb;--card:#fff;--line:#e3e7f0;--text:#161b28;--mut:#5d6679;--gold:#c98a0a;--buy:#0f9d6b;--sell:#d6384a}
+  :root{--bg:#f6f7fb;--card:#fff;--line:#e3e7f0;--text:#161b28;--mut:#5d6679;--gold:#1d6fd6;--buy:#0f9d6b;--sell:#d6384a}
 }
 *{box-sizing:border-box;margin:0}
 body{background:var(--bg);color:var(--text);font-family:Inter,"Noto Sans Khmer",system-ui,sans-serif;line-height:1.6;-webkit-text-size-adjust:100%}
@@ -22,9 +32,9 @@ body{background:var(--bg);color:var(--text);font-family:Inter,"Noto Sans Khmer",
 header{border-bottom:1px solid var(--line);position:sticky;top:0;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);z-index:5}
 .nav{display:flex;align-items:center;justify-content:space-between;height:60px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.06em;font-size:15px}
-.logo svg{width:28px;height:28px}
+.logo img{width:32px;height:32px;border-radius:8px}
 .logo b{color:var(--gold)}
-.btn{display:inline-block;background:var(--gold);color:#1a1300;font-weight:700;padding:9px 16px;border-radius:999px;text-decoration:none;font-size:14px}
+.btn{display:inline-block;background:var(--gold);color:#04101f;font-weight:700;padding:9px 16px;border-radius:999px;text-decoration:none;font-size:14px}
 .hero{padding:44px 0 24px;text-align:center}
 .hero h1{font-size:clamp(28px,6vw,46px);line-height:1.15;font-weight:800}
 .hero h1 span{color:var(--gold)}
@@ -78,10 +88,10 @@ footer strong{color:var(--sell)}
 <body>
 <header><div class="wrap nav">
   <div class="logo">
-    <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 6l7 18 18 8-18 8-7 18-7-18-18-8 18-8z" fill="#f5b942"/></svg>
+    <img src="icon.svg" alt="ASTER AI SIGNAL logo" width="32" height="32">
     <span>ASTER <b>AI</b> SIGNAL</span>
   </div>
-  <a class="btn" id="tgTop" href="#" style="display:none">Telegram</a>
+  <div style="display:flex;gap:8px"><button class="btn" id="installBtn" style="display:none;border:0;cursor:pointer;font-family:inherit">⬇ Install App</button><a class="btn" id="tgTop" href="#" style="display:none">Telegram</a></div>
 </div></header>
 
 <main class="wrap">
@@ -200,6 +210,25 @@ async function load() {
 }
 load();
 setInterval(load, 5 * 60 * 1000);
+
+// PWA: offline support + "Install App" button
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+}
+let deferredPrompt = null;
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault();
+  deferredPrompt = e;
+  $("installBtn").style.display = "inline-block";
+});
+$("installBtn").addEventListener("click", async () => {
+  if (!deferredPrompt) return;
+  deferredPrompt.prompt();
+  await deferredPrompt.userChoice;
+  deferredPrompt = null;
+  $("installBtn").style.display = "none";
+});
+window.addEventListener("appinstalled", () => { $("installBtn").style.display = "none"; });
 </script>
 </body>
 </html>
